@@ -1,0 +1,38 @@
+<div class="card" *ngIf="getAllProducts.length > 0 ; else noData">
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr No</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Edit</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let product of getAllProducts ; let i = index ; trackBy trackByFun">
+                        <td>{{i+1}}</td>
+                        <td>{{product.name}}</td>
+                        <td>{{product.price}}</td>
+                        <td>{{product.category}}</td>
+                        <td>{{product.stock}}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-success" (click)="onEditProduct(product)">Edit</button>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-danger" (click)="onRemove(product.id)">Remove</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<ng-template #noData>
+    <p class="alert alert-danger">NO PRODUCT IN STROE..!</p>
+</ng-template>
